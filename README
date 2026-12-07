@@ -1,51 +1,48 @@
-# XOR Brute Force
+# xor-brute-force
 
-A small Python tool that decodes data hidden with a single-byte XOR key, by trying every possible key (0 to 255).
+My first small python project. It decodes text that was hidden with a single-byte XOR key by just trying all 256 keys.
 
-This is a beginner learning project. It practices the same basic idea malware analysts use to find simple XOR-obfuscated strings.
+I got the idea from reading about how malware hides strings with simple XOR. Wanted to see how easy it is to break.
 
 ## How it works
 
-XOR has a useful property: applying it twice with the same key gives back the original value. So if data was XOR-ed with one unknown key, we can try all 256 keys and look for a readable result.
+If you XOR something with a key twice you get the original back. So if I don't know the key, I try every number from 0 to 255 and see which one gives readable text.
 
-1. Read the encoded numbers from `data.txt` (one number per line).
-2. For each key from 0 to 255, XOR every number with the key and build a string.
-3. Print the result if it is printable ASCII.
+`main.py` reads the numbers from `data.txt` (one per line), tries every key, and prints the ones that give printable text.
 
-## How to run
+## Run it
 
-You need Python 3 installed.
-
-```bash
+```
 python3 main.py
 ```
 
-## Example
-
-For the data in `data.txt` the output includes these lines:
+With the `data.txt` in this repo you get this (plus a bunch of other lines):
 
 ```
 10 MALWARE
 42 malware
 ```
 
-Key `42` gives lowercase text and key `10` gives uppercase text, because `42 ^ 10 = 32`, and XOR with 32 flips a letter between lower and upper case.
+Both show up because 10 ^ 42 = 32, and XOR with 32 flips between uppercase and lowercase.
 
-## What I practiced
+## Make your own demo
 
-- Reading files with `open()` and `with`
-- `for` loops and nested loops
-- `ord()`, `chr()` and the XOR operator `^`
-- Filtering results with `isprintable()` and `isascii()`
+`encode.py` does the opposite, it hides your text with a key you pick:
 
-## Notes
+```
+python3 encode.py "hello world" 99
+python3 main.py
+```
 
-- This only works for single-byte keys. Real malware often uses longer keys or other encodings.
-- Many keys produce printable text, so a human (or a smarter check) still has to pick the real answer.
+Then look for the line starting with 99 in the output.
 
-## Ideas for improvement
+## Problems
 
-- Only print results that contain a known word
-- Read raw bytes with `"rb"` instead of numbers in a text file
-- Score results by how English-like they look
-- Accept the file name as a command-line argument
+- Only works for one-byte keys. Real malware usually does more than that.
+- A lot of keys give printable text for short messages, so you still have to pick the right one yourself.
+
+## Maybe later
+
+- only print results with a word I know
+- take the file name from the command line
+- read raw bytes instead of numbers in a text file

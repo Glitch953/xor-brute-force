@@ -36,6 +36,23 @@ python3 main.py
 
 Then look for the line starting with 99 in the output.
 
+## No python? Use the C version
+
+I also rewrote it in C (`xor_demo.c`) so it runs without python. In the releases page there's a linux binary you can just download and run:
+
+```
+chmod +x xor-demo-linux
+./xor-demo-linux
+```
+
+It uses the example data by default, or give it a file: `./xor-demo-linux data.txt`
+
+On mac or windows (with gcc) compile it yourself:
+
+```
+gcc xor_demo.c -o xor_demo
+```
+
 ## Problems
 
 - Only works for one-byte keys. Real malware usually does more than that.
